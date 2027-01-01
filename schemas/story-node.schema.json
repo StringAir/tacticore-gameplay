@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TacticoreStoryNode",
+  "description": "《弈核：断线年代》开源剧情树节点数据结构规范（支持动态分镜、局部短视频、覆写抉择与 RTS 战斗桥接）",
+  "type": "object",
+  "required": [
+    "id",
+    "chapter",
+    "type"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "chapter": {
+      "type": "string"
+    },
+    "protagonist": {
+      "type": "string",
+      "enum": [
+        "hammer",
+        "bastion",
+        "ghost",
+        "ensemble"
+      ]
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "storyboard",
+        "video",
+        "choice",
+        "battle",
+        "ending"
+      ]
+    },
+    "background": {
+      "type": "string"
+    },
+    "videoKey": {
+      "type": "string",
+      "description": "CDN 短视频键名（仅 type=video 时必填）"
+    },
+    "preloadVideos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "aiRecommendation": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "winRate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "optionId": {
+          "type": "string"
+        }
+      }
+    },
+    "choices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "nextNodeId"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "isOverride": {
+            "type": "boolean",
+            "default": false
+          },
+          "nextNodeId": {
+            "type": "string"
+          },
+          "setFlags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "battleConfigId": {
+      "type": "string"
+    },
+    "nextNodeId": {
+      "type": "string"
+    }
+  }
+}
